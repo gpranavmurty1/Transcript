@@ -2,7 +2,7 @@
 // Prescription copy and Skill Finder mappings per dimension
 // 'always' block applies to every PM regardless of score
 
-export const SLACK_AI_CHANNEL = 'https://everest-engineering.slack.com/channels/artificial-intelligence';
+export { slackAIChannelUrl as SLACK_AI_CHANNEL } from './slack';
 
 export const ESSENTIAL_SKILLS = [
     { name: 'Market Research', description: 'Size markets, analyse competitors, and evaluate opportunities using AI as a synthesis engine — not a source of truth.' },

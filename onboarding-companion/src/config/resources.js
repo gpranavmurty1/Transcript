@@ -10,7 +10,7 @@ export const resources = {
             title: 'Security Policy & Compliance Guide',
             description: 'Everything you need to know about security requirements, 2FA, and compliance training.',
             category: 'Compliance',
-            notionUrl: 'https://www.notion.so/everestengineering/Security-Awareness-Training-Moodle-4525bd8271fc4e41be4dc2de26e5931c?source=copy_link',
+            notionUrl: null,
         },
         {
             id: 'res-tools-guide',
@@ -28,7 +28,7 @@ export const resources = {
         },
         {
             id: 'res-org-overview',
-            title: 'Everest Organisation Overview',
+            title: 'Fabric Organisation Overview',
             description: 'Company structure, mission, values, and the three service lines: Enterprise, Scaleups, Startups.',
             category: 'Company',
             notionUrl: null,
@@ -86,7 +86,7 @@ export const resources = {
     design: [
         {
             id: 'design-system',
-            title: 'Everest Design System',
+            title: 'Fabric Design System',
             description: 'Our shared design system: components, tokens, and usage guidelines in Figma.',
             category: 'Design',
             notionUrl: null,

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { signInWithPopup } from 'firebase/auth';
-import { auth, googleProvider } from '../firebase';
+import { signInWithPopup, signOut } from 'firebase/auth';
+import { auth, googleProvider, isAllowedUser } from '../firebase';
+import { FabricLogo } from './brand/FabricLogo';
 
 export default function Login() {
   const [loading, setLoading] = useState(false);
@@ -10,7 +11,12 @@ export default function Login() {
     setLoading(true);
     setError(null);
     try {
-      await signInWithPopup(auth, googleProvider);
+      const { user } = await signInWithPopup(auth, googleProvider);
+      if (!isAllowedUser(user)) {
+        await signOut(auth);
+        setError(`${user.email} isn't allowed to sign in to this app.`);
+        return;
+      }
       // onAuthStateChanged in App.jsx will pick up the new user
     } catch (err) {
       if (err.code !== 'auth/popup-closed-by-user') setError('Sign-in failed. Please try again.');
@@ -20,63 +26,54 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center relative overflow-hidden" style={{ background: 'var(--bg-primary)' }}>
-      <div className="absolute -top-[15%] -left-[10%] w-[500px] h-[500px] rounded-full blur-[120px] opacity-30" style={{ background: 'var(--accent)' }}></div>
-      <div className="absolute bottom-[5%] right-[5%] w-[400px] h-[400px] rounded-full blur-[120px] opacity-20" style={{ background: 'var(--peach)' }}></div>
+    <div className="min-h-screen relative overflow-hidden flex flex-col" style={{ background: '#000911', color: '#FFFFFF' }}>
+      {/* Wave artwork from the Fabric template's title slide */}
+      <img
+        src="/brand/wave-green.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-right"
+      />
 
-      <div className="relative z-10 w-full max-w-md p-8 mx-4">
-        <div className="glass-panel p-8">
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center mb-6 shadow-lg" style={{ background: 'var(--accent)' }}>
-              <span className="text-2xl font-bold" style={{ color: '#262424' }}>E</span>
-            </div>
-            <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>Welcome to Everest</h1>
-            <p style={{ color: 'var(--text-muted)' }}>Sign in to your onboarding dashboard</p>
-          </div>
+      <main className="relative z-10 flex-1 flex items-center px-8 sm:px-16 lg:px-24">
+        <div className="max-w-xl w-full">
+          <h1 className="text-4xl sm:text-5xl font-semibold leading-tight mb-4">Onboarding Companion</h1>
+          <p className="text-lg mb-10" style={{ color: '#CCCCCC' }}>
+            Your guide to the first weeks: milestones, resources and the people to know.
+          </p>
 
-          <div className="space-y-4">
-            <button
-              onClick={handleGoogleSignIn}
-              disabled={loading}
-              className="w-full transition-all duration-300 font-semibold py-3.5 px-4 rounded-xl flex items-center justify-center gap-3 shadow-lg hover:shadow-xl hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed"
-              style={{ background: 'var(--bg-sidebar)', color: 'var(--text-sidebar)' }}
-            >
-              {loading ? (
-                <>
-                  <svg className="animate-spin h-5 w-5" style={{ color: 'var(--accent)' }} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-                  </svg>
-                  <span>Signing in...</span>
-                </>
-              ) : (
-                <>
-                  <img src="https://www.google.com/favicon.ico" alt="Google" className="w-5 h-5" />
-                  <span>Sign in with Google</span>
-                </>
-              )}
-            </button>
+          <button
+            onClick={handleGoogleSignIn}
+            disabled={loading}
+            className="inline-flex items-center justify-center gap-3 font-medium py-3.5 px-6 rounded-xl transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed min-w-[260px]"
+            style={{ background: '#005FFF', color: '#FFFFFF', boxShadow: '0 8px 24px rgba(0,95,255,0.35)' }}
+          >
+            {loading ? (
+              <>
+                <svg className="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+                <span>Signing in...</span>
+              </>
+            ) : (
+              <>
+                <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center">
+                  <img src="https://www.google.com/favicon.ico" alt="" className="w-4 h-4" />
+                </span>
+                <span>Sign in with Google</span>
+              </>
+            )}
+          </button>
 
-            {error && <p className="text-center text-sm" style={{ color: 'var(--peach)' }}>{error}</p>}
-
-            <div className="relative py-4">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t" style={{ borderColor: 'var(--border)' }}></div>
-              </div>
-              <div className="relative flex justify-center text-xs">
-                <span className="px-2" style={{ background: 'var(--bg-card)', color: 'var(--text-muted)' }}>Secure Sign-In</span>
-              </div>
-            </div>
-
-            <p className="text-center text-xs max-w-xs mx-auto" style={{ color: 'var(--text-muted)' }}>
-              By continuing, you verify that you are an authorized employee of the organization.
-            </p>
-          </div>
+          {error && <p className="mt-4 text-sm" style={{ color: '#FF5A33' }}>{error}</p>}
         </div>
-        <div className="text-center mt-8 text-sm" style={{ color: 'var(--text-muted)' }}>
-          <p>© 2026 Everest. All rights reserved.</p>
-        </div>
-      </div>
+      </main>
+
+      <footer className="relative z-10 flex items-end justify-between px-8 sm:px-16 lg:px-24 pb-10">
+        <p className="text-xs" style={{ color: '#9E9E9E' }}>Fabric Group {new Date().getFullYear()} • Private and confidential</p>
+        <FabricLogo height={32} onDark />
+      </footer>
     </div>
   );
 }

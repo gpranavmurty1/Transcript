@@ -21,7 +21,7 @@ export const useAllUsersSkills = () => {
                     name: doc.data().name || 'Unknown',
                     email: doc.data().email || '',
                     role: doc.data().role || '',
-                    // Derive slackUsername from email prefix (e.g. pranav.murty@everest.com → pranav.murty)
+                    // Derive slackUsername from email prefix (e.g. jane.doe@example.com → pranav.murty)
                     slackUsername: doc.data().slackUsername || doc.data().email?.split('@')[0] || '',
                     skills: doc.data().skills || {},
                 }));

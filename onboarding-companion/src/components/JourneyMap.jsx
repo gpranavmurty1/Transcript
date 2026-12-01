@@ -3,11 +3,11 @@ import { CheckCircle2, Circle, ChevronDown, ChevronUp, ExternalLink, Clock, Cale
 import { getMilestonesForRole } from '../config/milestones';
 
 const categoryColors = {
-    Setup: { color: '#ECA508', bg: 'rgba(236,165,8,0.08)', border: 'rgba(236,165,8,0.25)' },
-    Communication: { color: '#6b5e5e', bg: 'rgba(107,94,94,0.08)', border: 'rgba(107,94,94,0.2)' },
-    Compliance: { color: '#F97070', bg: 'rgba(249,112,112,0.08)', border: 'rgba(249,112,112,0.25)' },
-    Tools: { color: '#d4920a', bg: 'rgba(212,146,10,0.08)', border: 'rgba(212,146,10,0.25)' },
-    Relationships: { color: '#9e8e8e', bg: 'rgba(158,142,142,0.08)', border: 'rgba(158,142,142,0.2)' },
+    Setup: { color: 'var(--accent)', bg: 'rgba(0,95,255,0.08)', border: 'rgba(0,95,255,0.25)' },
+    Communication: { color: 'var(--text-subtle)', bg: 'rgba(58,58,58,0.06)', border: 'rgba(58,58,58,0.18)' },
+    Compliance: { color: 'var(--danger)', bg: 'rgba(255,51,2,0.08)', border: 'rgba(255,51,2,0.25)' },
+    Tools: { color: 'var(--success)', bg: 'rgba(27,238,146,0.1)', border: 'rgba(10,158,92,0.25)' },
+    Relationships: { color: 'var(--warning)', bg: 'rgba(255,193,0,0.1)', border: 'rgba(255,193,0,0.3)' },
 };
 
 const isOverdue = (milestone, joinedAt) => {
@@ -25,12 +25,12 @@ const MilestoneCard = ({ milestone, completed, onToggle, userJoinedAt }) => {
     const cat = categoryColors[milestone.category] || { color: 'var(--text-muted)', bg: 'var(--border)', border: 'var(--border)' };
     
     const overdue = !completed && isOverdue(milestone, userJoinedAt);
-    const borderColor = overdue ? '#F97070' : 'var(--border)';
+    const borderColor = overdue ? 'var(--danger)' : 'var(--border)';
 
     return (
         <div className="rounded-2xl transition-all duration-200" 
              style={{ 
-                background: overdue ? 'rgba(249,112,112,0.02)' : 'var(--bg-card)', 
+                background: overdue ? 'rgba(255,51,2,0.02)' : 'var(--bg-card)', 
                 border: `1px solid ${borderColor}`, 
                 opacity: completed ? 0.55 : 1 
              }}
@@ -38,14 +38,14 @@ const MilestoneCard = ({ milestone, completed, onToggle, userJoinedAt }) => {
              onMouseLeave={e => { if (!completed && !overdue) e.currentTarget.style.border = '1px solid var(--border)'; }}>
             <div className="p-5 flex items-start gap-4">
                 <button onClick={() => onToggle(milestone.id, completed)} className="mt-0.5 shrink-0 hover:scale-110 transition-transform">
-                    {completed ? <CheckCircle2 size={22} style={{ color: 'var(--accent)' }} /> : <Circle size={22} style={{ color: overdue ? '#F97070' : 'var(--border)' }} />}
+                    {completed ? <CheckCircle2 size={22} style={{ color: 'var(--accent)' }} /> : <Circle size={22} style={{ color: overdue ? 'var(--danger)' : 'var(--border)' }} />}
                 </button>
                 <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
                         <div className="flex items-center gap-2">
                            <h3 className="font-semibold text-base leading-snug" style={{ color: 'var(--text-primary)', textDecoration: completed ? 'line-through' : 'none', opacity: completed ? 0.7 : 1 }}>{milestone.title}</h3>
                            {overdue && (
-                               <span className="flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded" style={{ color: '#F97070', background: 'rgba(249,112,112,0.1)' }}>
+                               <span className="flex items-center gap-1 text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded" style={{ color: 'var(--danger)', background: 'rgba(255,51,2,0.1)' }}>
                                    <AlertCircle size={10} /> Overdue
                                </span>
                            )}
@@ -101,12 +101,12 @@ const CollapsibleSection = ({ title, milestones, completedMap, onToggle, progres
                     <h2 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>{title}</h2>
                     <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full border transition-colors"
                         style={progress.percent === 100
-                            ? { color: 'var(--accent)', background: 'rgba(236,165,8,0.08)', borderColor: 'var(--border-accent)' }
+                            ? { color: 'var(--accent)', background: 'rgba(0,95,255,0.08)', borderColor: 'var(--border-accent)' }
                             : { color: 'var(--text-muted)', background: 'var(--bg-card)', borderColor: 'var(--border)' }
                         }>{progress.done}/{progress.total} done</span>
                 </div>
                 <div className="w-32 h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--border)' }}>
-                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${progress.percent}%`, background: 'linear-gradient(to right, var(--accent), var(--peach))' }} />
+                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${progress.percent}%`, background: 'linear-gradient(to right, var(--accent), #1BEE92)' }} />
                 </div>
             </button>
             <div className={`space-y-3 overflow-hidden transition-all duration-300 ${isOpen ? 'opacity-100' : 'max-h-0 opacity-0'}`}>
@@ -141,7 +141,7 @@ const JourneyMap = ({ role, milestoneProgress, user }) => {
                                 strokeDasharray={`${overallProgress.percent} ${100 - overallProgress.percent}`} strokeLinecap="round" />
                             <defs>
                                 <linearGradient id="evProg" x1="0%" y1="0%" x2="100%" y2="0%">
-                                    <stop offset="0%" stopColor="#ECA508" /><stop offset="100%" stopColor="#F97070" />
+                                    <stop offset="0%" stopColor="#005FFF" /><stop offset="100%" stopColor="#1BEE92" />
                                 </linearGradient>
                             </defs>
                         </svg>

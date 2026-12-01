@@ -8,13 +8,13 @@ export const crews = [
         description: 'Focused on large enterprise accounts and portfolios.',
         leads: [
             {
-                name: 'Ravinder Deolal',
+                name: 'TBD',
                 region: 'India',
-                role: 'Enterprise Crew Lead',
-                email: 'ravinder.deolal@everest.engineering',
-                slackUsername: 'rav',
-                bio: 'Head of Enterprise portfolio.',
-                avatar: 'Ravinder',
+                role: 'Enterprise Crew Lead (India)',
+                email: '',
+                slackUsername: '',
+                bio: 'India-based Enterprise Crew Lead.',
+                avatar: 'EnterpriseIN',
                 gender: 'male',
             },
             {
@@ -34,13 +34,13 @@ export const crews = [
         description: 'Focused on high-growth scaleup accounts.',
         leads: [
             {
-                name: 'Ashok Kannan',
+                name: 'TBD',
                 region: 'India',
-                role: 'Scale Up Crew Lead',
-                email: 'ashok.gk@everest.engineering',
-                slackUsername: 'ashok',
-                bio: 'Head of Scale up portfolio.',
-                avatar: 'Ashok',
+                role: 'Scale Up Crew Lead (India)',
+                email: '',
+                slackUsername: '',
+                bio: 'India-based Scale Up Crew Lead.',
+                avatar: 'ScaleupIN',
                 gender: 'male',
             },
             {
@@ -114,38 +114,7 @@ export const practiceHeads = {
 };
 
 export const mentors = {
-    product: [
-        {
-            name: 'Kshitij Kumar',
-            region: 'India',
-            role: 'Senior Product Manager',
-            email: 'kshitij.kumar@everest.engineering',
-            slackUsername: 'kshitij.kumar',
-            bio: 'Extensive knowledge in Startups, Scaleups, and Enterprise accounts.',
-            avatar: 'Kshitij',
-            gender: 'male',
-        },
-        {
-            name: 'Sruthi Suresh Babu',
-            region: 'UAE',
-            role: 'Senior Product Manager',
-            email: 'sruthi@everest.engineering',
-            slackUsername: 'shruti.babu',
-            bio: 'Extensive knowledge in Enterprise accounts and Discovery workshops.',
-            avatar: 'Sruthi',
-            gender: 'female',
-        },
-        {
-            name: 'Gopalkrishna Bhat',
-            region: 'India',
-            role: 'Product Manager',
-            email: 'gopalkrishna.b@everest.engineering',
-            slackUsername: 'gopal',
-            bio: '8 years industry experience. Excellent with leading small teams.',
-            avatar: 'Gopalkrishna',
-            gender: 'male',
-        },
-    ],
+    product: [], // add Fabric mentors: { name, region, role, email, slackUsername, bio, avatar, gender }
     design: [],
     engineering: [],
 };

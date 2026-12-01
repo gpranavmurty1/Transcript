@@ -67,7 +67,7 @@ const GenAIQuiz = ({ user, role, quizData, onComplete, saveProgress, clearInProg
                 <div className="text-center mb-8">
                     <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg"
                         style={{ background: 'var(--accent)' }}>
-                        <Zap size={22} style={{ color: '#262424' }} />
+                        <Zap size={22} style={{ color: 'var(--on-accent)' }} />
                     </div>
                     <h1 className="text-2xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>Gen AI Proficiency</h1>
                     <p className="text-sm" style={{ color: 'var(--text-muted)' }}>

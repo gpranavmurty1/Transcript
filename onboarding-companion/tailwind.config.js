@@ -8,15 +8,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        everest: {
-          black: '#262424',
-          yellow: '#ECA508',
-          peach: '#F97070',
-          beige: '#F9EFDF',
+        fabric: {
+          navy: '#000911',
+          blue: '#005FFF',
+          green: '#1BEE92',
+          red: '#FF3302',
+          yellow: '#FFC100',
+          grey: '#3A3A3A',
+          mist: '#E2E7EA',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Roboto', 'system-ui', 'sans-serif'],
+        heading: ['Poppins', 'system-ui', 'sans-serif'],
       },
     },
   },

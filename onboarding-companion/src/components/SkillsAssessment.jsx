@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronRight, ChevronLeft, Check } from 'lucide-react';
+import { FabricMark } from './brand/FabricLogo';
 import { roleSkills, coreSkills, domainSkills, aiSkills, SCALE_LABELS } from '../config/skills';
 
 const STEPS = [
@@ -10,7 +11,7 @@ const STEPS = [
 ];
 
 const ratingBg = (val) => {
-    const colors = { 1: '#F97070', 2: '#f5a04a', 3: '#ECA508', 4: '#d4920a', 5: '#262424' };
+    const colors = { 1: '#9E9E9E', 2: '#7AA7FF', 3: '#3D86FF', 4: '#005FFF', 5: '#000911' };
     return colors[val];
 };
 
@@ -98,8 +99,8 @@ const SkillsAssessment = ({ user, role, onComplete, onSkip }) => {
         <div className="min-h-screen flex flex-col items-center justify-start py-10 px-6" style={{ background: 'var(--bg-primary)' }}>
             <div className="max-w-2xl w-full">
                 <div className="text-center mb-8">
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg" style={{ background: 'var(--accent)' }}>
-                        <span className="text-lg font-bold" style={{ color: '#262424' }}>E</span>
+                    <div className="flex justify-center mb-4">
+                        <FabricMark size={40} />
                     </div>
                     <h1 className="text-2xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>Skills Proficiency</h1>
                     <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Help us understand your background, {user?.displayName?.split(' ')[0]}. This takes ~3 minutes.</p>
@@ -121,9 +122,9 @@ const SkillsAssessment = ({ user, role, onComplete, onSkip }) => {
                             <div className="flex flex-col items-center gap-1.5">
                                 <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all"
                                     style={i < step
-                                        ? { background: 'var(--accent)', color: '#262424' }
+                                        ? { background: 'var(--accent)', color: 'var(--on-accent)' }
                                         : i === step
-                                            ? { background: 'var(--bg-sidebar)', color: 'var(--text-sidebar)', boxShadow: '0 0 0 4px rgba(236,165,8,0.2)' }
+                                            ? { background: 'var(--bg-sidebar)', color: 'var(--text-sidebar)', boxShadow: '0 0 0 4px rgba(0,95,255,0.2)' }
                                             : { background: 'var(--border)', color: 'var(--text-muted)' }
                                     }
                                 >
@@ -142,7 +143,7 @@ const SkillsAssessment = ({ user, role, onComplete, onSkip }) => {
                     <div className="flex items-center gap-2 mb-1">
                         <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Step {step + 1} of {STEPS.length}</span>
                         {step === 0 && (
-                            <span className="text-xs font-bold rounded px-2 py-0.5" style={{ color: 'var(--accent)', background: 'rgba(236,165,8,0.1)', border: '1px solid var(--border-accent)' }}>{roleLabel}</span>
+                            <span className="text-xs font-bold rounded px-2 py-0.5" style={{ color: 'var(--accent)', background: 'rgba(0,95,255,0.1)', border: '1px solid var(--border-accent)' }}>{roleLabel}</span>
                         )}
                     </div>
                     <h2 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>{STEPS[step].label}</h2>

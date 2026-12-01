@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { LayoutDashboard, Map, Library, Users, Settings, BarChart2, Search, LogOut } from 'lucide-react';
+import { FabricLogo } from './brand/FabricLogo';
 
 const Sidebar = ({ currentView, setView, user, onLogout }) => {
     const [showProfileMenu, setShowProfileMenu] = useState(false);
@@ -38,21 +39,16 @@ const Sidebar = ({ currentView, setView, user, onLogout }) => {
             style={{ background: 'var(--bg-sidebar)', borderRight: '1px solid var(--border-accent)' }}
         >
             {/* Brand */}
-            <div className="mb-10 px-4 flex items-center gap-3">
-                <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shadow-lg"
-                    style={{ background: 'var(--accent)', color: '#262424' }}
-                >
-                    E
-                </div>
-                <div className="font-bold text-base tracking-tight leading-tight" style={{ color: 'var(--text-sidebar)' }}>
-                    Onboarding<br />Companion
+            <div className="mb-10 px-4">
+                <FabricLogo height={26} onDark />
+                <div className="mt-3 text-[11px] font-medium uppercase tracking-[0.14em]" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                    Onboarding Companion
                 </div>
             </div>
 
             {/* Navigation */}
             <nav className="space-y-1.5 flex-1">
-                <div className="text-xs font-semibold uppercase tracking-wider mb-4 px-4" style={{ color: 'rgba(249,239,223,0.35)' }}>Menu</div>
+                <div className="text-xs font-semibold uppercase tracking-wider mb-4 px-4" style={{ color: 'rgba(255,255,255,0.35)' }}>Menu</div>
                 {menuItems.map((item) => {
                     const isActive = currentView === item.id;
                     return (
@@ -61,19 +57,19 @@ const Sidebar = ({ currentView, setView, user, onLogout }) => {
                             onClick={() => setView(item.id)}
                             className="w-full text-left px-4 py-2.5 rounded-lg flex items-center gap-3 transition-all duration-200 font-medium"
                             style={isActive
-                                ? { background: 'var(--accent)', color: '#262424' }
-                                : { color: 'rgba(249,239,223,0.55)' }
+                                ? { background: 'var(--accent)', color: 'var(--on-accent)' }
+                                : { color: 'rgba(255,255,255,0.55)' }
                             }
                             onMouseEnter={e => {
                                 if (!isActive) {
-                                    e.currentTarget.style.background = 'rgba(236,165,8,0.12)';
+                                    e.currentTarget.style.background = 'rgba(0,95,255,0.12)';
                                     e.currentTarget.style.color = 'var(--text-sidebar)';
                                 }
                             }}
                             onMouseLeave={e => {
                                 if (!isActive) {
                                     e.currentTarget.style.background = 'transparent';
-                                    e.currentTarget.style.color = 'rgba(249,239,223,0.55)';
+                                    e.currentTarget.style.color = 'rgba(255,255,255,0.55)';
                                 }
                             }}
                         >
@@ -85,15 +81,15 @@ const Sidebar = ({ currentView, setView, user, onLogout }) => {
             </nav>
 
             {/* User Profile */}
-            <div className="mt-auto pt-6 px-2 relative" style={{ borderTop: '1px solid rgba(236,165,8,0.12)' }} ref={profileRef}>
+            <div className="mt-auto pt-6 px-2 relative" style={{ borderTop: '1px solid rgba(0,95,255,0.12)' }} ref={profileRef}>
                 {showProfileMenu && (
                     <div
                         className="absolute bottom-full left-0 right-0 mb-2 mx-1 rounded-xl shadow-2xl overflow-hidden z-50"
-                        style={{ background: 'var(--bg-sidebar)', border: '1px solid rgba(236,165,8,0.15)' }}
+                        style={{ background: 'var(--bg-sidebar)', border: '1px solid rgba(0,95,255,0.15)' }}
                     >
-                        <div className="px-4 py-3" style={{ borderBottom: '1px solid rgba(236,165,8,0.12)' }}>
+                        <div className="px-4 py-3" style={{ borderBottom: '1px solid rgba(0,95,255,0.12)' }}>
                             <div className="text-sm font-semibold truncate" style={{ color: 'var(--text-sidebar)' }}>{user?.name || 'User'}</div>
-                            <div className="text-xs truncate" style={{ color: 'rgba(249,239,223,0.45)' }}>{user?.email || ''}</div>
+                            <div className="text-xs truncate" style={{ color: 'rgba(255,255,255,0.45)' }}>{user?.email || ''}</div>
                         </div>
                         <button
                             onClick={handleLogout}
@@ -112,15 +108,15 @@ const Sidebar = ({ currentView, setView, user, onLogout }) => {
                 >
                     <div
                         className="w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm shadow-lg shrink-0"
-                        style={{ background: 'var(--accent)', color: '#262424' }}
+                        style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
                     >
                         {getInitial(user?.name)}
                     </div>
                     <div className="text-left flex-1 min-w-0">
                         <div className="text-sm font-semibold truncate" style={{ color: 'var(--text-sidebar)' }}>{user?.name || 'User'}</div>
-                        <div className="text-xs truncate" style={{ color: 'rgba(249,239,223,0.45)' }}>{user?.role || 'Team Member'}</div>
+                        <div className="text-xs truncate" style={{ color: 'rgba(255,255,255,0.45)' }}>{user?.role || 'Team Member'}</div>
                     </div>
-                    <div className={`text-xs transition-transform duration-200 ${showProfileMenu ? 'rotate-180' : ''}`} style={{ color: 'rgba(249,239,223,0.35)' }}>▲</div>
+                    <div className={`text-xs transition-transform duration-200 ${showProfileMenu ? 'rotate-180' : ''}`} style={{ color: 'rgba(255,255,255,0.35)' }}>▲</div>
                 </button>
             </div>
         </div>

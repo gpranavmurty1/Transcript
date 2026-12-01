@@ -4,7 +4,7 @@ import { getAllSkillKeys } from '../config/skills';
 import { useAllUsersSkills } from '../hooks/useAllUsersSkills';
 import { SCALE_LABELS } from '../config/skills';
 
-const SLACK_WORKSPACE = 'https://everest-engineering.slack.com/team';
+import { slackProfileUrl } from '../config/slack';
 
 const ROLE_DISPLAY = {
     product: 'Product Manager',
@@ -20,9 +20,7 @@ const TIERS = [
 ];
 
 const PersonCard = ({ person }) => {
-    const slackUrl = person.slackUsername
-        ? `${SLACK_WORKSPACE}/${person.slackUsername}`
-        : `https://everest-engineering.slack.com`;
+    const slackUrl = slackProfileUrl(person.slackUsername);
 
     return (
         <div
@@ -47,15 +45,17 @@ const PersonCard = ({ person }) => {
                     </div>
                 </div>
             </div>
-            <a
-                href={slackUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all hover:scale-105"
-                style={{ background: 'rgba(236,165,8,0.1)', color: 'var(--accent)' }}
-            >
-                <Slack size={13} /> Message
-            </a>
+            {slackUrl && (
+                <a
+                    href={slackUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition-all hover:scale-105"
+                    style={{ background: 'rgba(0,95,255,0.1)', color: 'var(--accent)' }}
+                >
+                    <Slack size={13} /> Message
+                </a>
+            )}
         </div>
     );
 };
@@ -72,7 +72,7 @@ const TierSection = ({ tier, people }) => {
                 </h3>
                 <span
                     className="text-xs px-2 py-0.5 rounded-full font-semibold ml-1"
-                    style={{ background: 'rgba(236,165,8,0.1)', color: 'var(--accent)' }}
+                    style={{ background: 'rgba(0,95,255,0.1)', color: 'var(--accent)' }}
                 >
                     {people.length}
                 </span>
