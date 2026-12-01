@@ -38,12 +38,12 @@ const ChatWidget = () => {
                     style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-accent)' }}
                 >
                     {/* Header */}
-                    <div className="p-4 flex justify-between items-center" style={{ background: 'var(--bg-sidebar)', borderBottom: '1px solid rgba(236,165,8,0.15)' }}>
+                    <div className="p-4 flex justify-between items-center" style={{ background: 'var(--bg-sidebar)', borderBottom: '1px solid rgba(0,95,255,0.15)' }}>
                         <div className="flex items-center gap-2">
                             <div className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--accent)' }}></div>
                             <span className="font-semibold text-sm" style={{ color: 'var(--text-sidebar)' }}>Onboarding Companion</span>
                         </div>
-                        <button onClick={() => setIsOpen(false)} className="text-sm" style={{ color: 'rgba(249,239,223,0.5)' }}>✕</button>
+                        <button onClick={() => setIsOpen(false)} className="text-sm" style={{ color: 'rgba(255,255,255,0.5)' }}>✕</button>
                     </div>
 
                     {/* Messages */}
@@ -99,7 +99,7 @@ const ChatWidget = () => {
             <button
                 onClick={() => setIsOpen(!isOpen)}
                 className="rounded-full w-14 h-14 flex items-center justify-center text-2xl shadow-xl hover:scale-105 transition-transform"
-                style={{ background: 'var(--accent)', color: '#262424' }}
+                style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
             >
                 {isOpen ? '✕' : '✦'}
             </button>

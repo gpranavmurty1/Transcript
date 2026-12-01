@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Mail, Globe, ChevronDown, ChevronUp } from 'lucide-react';
 import { crews, practiceHeads, mentors } from '../config/directory';
 
-const SLACK_WORKSPACE = 'https://everest-engineering.slack.com/team';
+import { slackProfileUrl } from '../config/slack';
 
 const regionFlag = (region) => {
     if (region === 'India') return '🇮🇳';
@@ -83,8 +83,8 @@ const ContactCard = ({ person, compact = false }) => {
                             onMouseLeave={e => { e.currentTarget.style.background = 'var(--border)'; e.currentTarget.style.color = 'var(--text-primary)'; }}
                         ><Mail size={12} /> Email</a>
                     )}
-                    {person.slackUsername && (
-                        <a href={`${SLACK_WORKSPACE}/${person.slackUsername}`} target="_blank" rel="noopener noreferrer"
+                    {slackProfileUrl(person.slackUsername) && (
+                        <a href={slackProfileUrl(person.slackUsername)} target="_blank" rel="noopener noreferrer"
                             className="flex-1 py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
                             style={{ background: 'var(--border)', color: 'var(--text-primary)' }}
                             onMouseEnter={e => { e.currentTarget.style.background = '#4A154B'; e.currentTarget.style.color = '#fff'; }}
@@ -102,7 +102,7 @@ const SectionHeader = ({ title, count, icon }) => (
         <span className="text-xl">{icon}</span>
         <h2 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>{title}</h2>
         <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold border"
-            style={{ color: 'var(--accent)', background: 'rgba(236,165,8,0.08)', borderColor: 'var(--border-accent)' }}>{count}</span>
+            style={{ color: 'var(--accent)', background: 'rgba(0,95,255,0.08)', borderColor: 'var(--border-accent)' }}>{count}</span>
     </div>
 );
 

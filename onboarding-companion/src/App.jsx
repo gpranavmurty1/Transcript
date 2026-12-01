@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { auth } from './firebase';
+import { auth, isAllowedUser } from './firebase';
 import { ThemeProvider } from './context/ThemeContext';
 import { useUserProfile } from './hooks/useUserProfile';
 import { useMilestoneProgress } from './hooks/useMilestoneProgress';
@@ -13,6 +13,7 @@ import Resources from './components/Resources';
 import TeamDirectory from './components/TeamDirectory';
 import Settings from './components/Settings';
 import Login from './components/Login';
+import { FabricLogo } from './components/brand/FabricLogo';
 import RoleSelector from './components/RoleSelector';
 import SkillsAssessment from './components/SkillsAssessment';
 import MySkills from './components/MySkills';
@@ -37,6 +38,11 @@ function App() {
   // Listen to Firebase auth state — persists login across page refreshes
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
+      // Reject any account that isn't on the allow-list (incl. sessions persisted from before)
+      if (user && !isAllowedUser(user)) {
+        signOut(auth);
+        user = null;
+      }
       setFirebaseUser(user || null);
       setAuthLoading(false);
     });
@@ -60,12 +66,10 @@ function App() {
   // Loading: Firebase checking session or Firestore loading role/skills/quiz
   if (authLoading || (firebaseUser && (profileLoading || skillsLoading || quizLoading))) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: '#F9EFDF' }}>
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg" style={{ background: '#ECA508' }}>
-            <span className="text-2xl font-bold" style={{ color: '#262424' }}>E</span>
-          </div>
-          <svg className="animate-spin h-6 w-6" style={{ color: '#ECA508' }} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+      <div className="min-h-screen flex items-center justify-center" style={{ background: '#000911' }}>
+        <div className="flex flex-col items-center gap-6">
+          <FabricLogo height={36} onDark />
+          <svg className="animate-spin h-6 w-6" style={{ color: '#005FFF' }} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
           </svg>

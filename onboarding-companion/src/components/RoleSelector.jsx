@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Code2, LayoutGrid, Palette } from 'lucide-react';
+import { FabricMark } from './brand/FabricLogo';
 
 const roles = [
     { id: 'engineering', label: 'Engineering', icon: Code2, description: 'Software engineers building products for our clients.' },
@@ -23,8 +24,8 @@ const RoleSelector = ({ user, onRoleSelected }) => {
             <div className="max-w-2xl w-full">
                 {/* Header */}
                 <div className="text-center mb-10">
-                    <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg" style={{ background: 'var(--accent)' }}>
-                        <span className="text-2xl font-bold" style={{ color: '#262424' }}>E</span>
+                    <div className="flex justify-center mb-6">
+                        <FabricMark size={48} />
                     </div>
                     <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
                         Welcome, {user?.displayName?.split(' ')[0]}! 👋
@@ -47,12 +48,12 @@ const RoleSelector = ({ user, onRoleSelected }) => {
                                     background: isSelected ? 'var(--bg-sidebar)' : 'var(--bg-card)',
                                     border: isSelected ? '2px solid var(--accent)' : '2px solid var(--border)',
                                     color: isSelected ? 'var(--text-sidebar)' : 'var(--text-primary)',
-                                    boxShadow: isSelected ? '0 0 0 3px rgba(236,165,8,0.15)' : 'none',
+                                    boxShadow: isSelected ? '0 0 0 3px rgba(0,95,255,0.15)' : 'none',
                                 }}
                             >
                                 <div
                                     className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
-                                    style={{ background: isSelected ? 'rgba(236,165,8,0.2)' : 'var(--border)' }}
+                                    style={{ background: isSelected ? 'rgba(0,95,255,0.2)' : 'var(--border)' }}
                                 >
                                     <Icon size={20} style={{ color: isSelected ? 'var(--accent)' : 'var(--text-primary)' }} />
                                 </div>

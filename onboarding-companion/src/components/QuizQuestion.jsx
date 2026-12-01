@@ -8,9 +8,9 @@ const formatMap = {
 };
 
 const dimensionColor = (dim) => {
-    if (dim === 'judgment') return { color: '#6366f1', bg: 'rgba(99,102,241,0.1)' };
-    if (dim === 'craft') return { color: '#10b981', bg: 'rgba(16,185,129,0.1)' };
-    return { color: '#f59e0b', bg: 'rgba(245,158,11,0.1)' };
+    if (dim === 'judgment') return { color: 'var(--accent)', bg: 'rgba(0,95,255,0.1)' };
+    if (dim === 'craft') return { color: 'var(--success)', bg: 'rgba(27,238,146,0.1)' };
+    return { color: 'var(--warning)', bg: 'rgba(255,193,0,0.12)' };
 };
 
 const QuizQuestion = ({ question, selectedOption, onSelect, showResult }) => {
@@ -48,8 +48,8 @@ const QuizQuestion = ({ question, selectedOption, onSelect, showResult }) => {
                     let bg2 = 'var(--bg-card)';
                     let textColor = 'var(--text-primary)';
 
-                    if (isRight) { borderColor = '#10b981'; bg2 = 'rgba(16,185,129,0.08)'; }
-                    else if (isWrong) { borderColor = '#f87171'; bg2 = 'rgba(248,113,113,0.08)'; }
+                    if (isRight) { borderColor = 'var(--success)'; bg2 = 'rgba(27,238,146,0.08)'; }
+                    else if (isWrong) { borderColor = 'var(--danger)'; bg2 = 'rgba(255,51,2,0.08)'; }
                     else if (isSelected && !showResult) { borderColor = color; bg2 = bg; }
 
                     return (
@@ -65,8 +65,8 @@ const QuizQuestion = ({ question, selectedOption, onSelect, showResult }) => {
                                 {String.fromCharCode(65 + i)}
                             </span>
                             <span className="text-sm leading-relaxed">{opt}</span>
-                            {showResult && isRight && <CheckCircle size={16} className="flex-shrink-0 ml-auto mt-0.5" style={{ color: '#10b981' }} />}
-                            {showResult && isWrong && <XCircle size={16} className="flex-shrink-0 ml-auto mt-0.5" style={{ color: '#f87171' }} />}
+                            {showResult && isRight && <CheckCircle size={16} className="flex-shrink-0 ml-auto mt-0.5" style={{ color: 'var(--success)' }} />}
+                            {showResult && isWrong && <XCircle size={16} className="flex-shrink-0 ml-auto mt-0.5" style={{ color: 'var(--danger)' }} />}
                         </button>
                     );
                 })}
@@ -75,10 +75,10 @@ const QuizQuestion = ({ question, selectedOption, onSelect, showResult }) => {
             {/* Explanation (shown after answer) */}
             {showResult && (
                 <div className="rounded-2xl p-4 mt-2"
-                    style={{ background: isCorrect ? 'rgba(16,185,129,0.08)' : 'rgba(245,158,11,0.08)', border: `1px solid ${isCorrect ? '#10b981' : 'var(--border-accent)'}` }}>
+                    style={{ background: isCorrect ? 'rgba(27,238,146,0.08)' : 'rgba(0,95,255,0.06)', border: `1px solid ${isCorrect ? 'var(--success)' : 'var(--border-accent)'}` }}>
                     <div className="flex items-center gap-2 mb-1.5">
-                        <Brain size={14} style={{ color: isCorrect ? '#10b981' : 'var(--accent)' }} />
-                        <span className="text-xs font-bold uppercase tracking-wider" style={{ color: isCorrect ? '#10b981' : 'var(--accent)' }}>
+                        <Brain size={14} style={{ color: isCorrect ? 'var(--success)' : 'var(--accent)' }} />
+                        <span className="text-xs font-bold uppercase tracking-wider" style={{ color: isCorrect ? 'var(--success)' : 'var(--accent)' }}>
                             {isCorrect ? 'Correct!' : 'Not quite'}
                         </span>
                     </div>

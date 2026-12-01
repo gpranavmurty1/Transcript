@@ -9,12 +9,12 @@ import {
     getWeakestDimension,
 } from '../config/aiQuizPrescriptions';
 
-const SLACK_WORKSPACE = 'https://everest-engineering.slack.com';
+import { slackProfileUrl } from '../config/slack';
 
 const dimensionConfig = {
-    judgment: { label: 'Judgment', icon: TrendingUp, maxScore: 4, color: '#6366f1', bg: 'rgba(99,102,241,0.1)' },
-    craft: { label: 'Craft', icon: Star, maxScore: 3, color: '#10b981', bg: 'rgba(16,185,129,0.1)' },
-    critical_evaluation: { label: 'Critical Evaluation', icon: Eye, maxScore: 3, color: '#f59e0b', bg: 'rgba(245,158,11,0.1)' },
+    judgment: { label: 'Judgment', icon: TrendingUp, maxScore: 4, color: 'var(--accent)', bg: 'rgba(0,95,255,0.1)' },
+    craft: { label: 'Craft', icon: Star, maxScore: 3, color: 'var(--success)', bg: 'rgba(27,238,146,0.1)' },
+    critical_evaluation: { label: 'Critical Evaluation', icon: Eye, maxScore: 3, color: 'var(--warning)', bg: 'rgba(255,193,0,0.12)' },
 };
 
 const ScorePill = ({ score, maxScore, color }) => {
@@ -60,7 +60,7 @@ const QuizScorecard = ({ quizData, mentorSlackHandle, onRetake }) => {
                 <p className="text-sm mb-4" style={{ color: 'var(--text-muted)' }}>You haven't taken the Gen AI Proficiency quiz yet.</p>
                 <button onClick={onRetake}
                     className="px-5 py-2 rounded-xl text-sm font-semibold transition-all hover:scale-105"
-                    style={{ background: 'var(--accent)', color: '#262424' }}>
+                    style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}>
                     Take the Quiz
                 </button>
             </div>
@@ -78,9 +78,7 @@ const QuizScorecard = ({ quizData, mentorSlackHandle, onRetake }) => {
         day: 'numeric', month: 'short', year: 'numeric',
     });
 
-    const mentorUrl = mentorSlackHandle
-        ? `${SLACK_WORKSPACE}/team/${mentorSlackHandle}`
-        : null;
+    const mentorUrl = slackProfileUrl(mentorSlackHandle);
 
     return (
         <div className="rounded-3xl p-8" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)' }}>
@@ -108,7 +106,7 @@ const QuizScorecard = ({ quizData, mentorSlackHandle, onRetake }) => {
             </div>
 
             {/* Focus area */}
-            <div className="rounded-2xl p-5 mb-6" style={{ background: 'rgba(236,165,8,0.07)', border: '1px solid var(--border-accent)' }}>
+            <div className="rounded-2xl p-5 mb-6" style={{ background: 'rgba(0,95,255,0.07)', border: '1px solid var(--border-accent)' }}>
                 <div className="flex items-center gap-2 mb-2">
                     <TrendingUp size={14} style={{ color: 'var(--accent)' }} />
                     <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
@@ -136,7 +134,7 @@ const QuizScorecard = ({ quizData, mentorSlackHandle, onRetake }) => {
                         {mentorUrl ? (
                             <a href={mentorUrl} target="_blank" rel="noopener noreferrer"
                                 className="flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg transition-all hover:scale-105"
-                                style={{ background: 'rgba(236,165,8,0.1)', color: 'var(--accent)' }}>
+                                style={{ background: 'rgba(0,95,255,0.1)', color: 'var(--accent)' }}>
                                 Message <ArrowRight size={11} />
                             </a>
                         ) : (
@@ -153,11 +151,13 @@ const QuizScorecard = ({ quizData, mentorSlackHandle, onRetake }) => {
                                 Join <span className="font-semibold">#artificial-intelligence</span>
                             </span>
                         </div>
-                        <a href={SLACK_AI_CHANNEL} target="_blank" rel="noopener noreferrer"
-                            className="flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg transition-all hover:scale-105"
-                            style={{ background: 'rgba(236,165,8,0.1)', color: 'var(--accent)' }}>
-                            Join <ArrowRight size={11} />
-                        </a>
+                        {SLACK_AI_CHANNEL && (
+                            <a href={SLACK_AI_CHANNEL} target="_blank" rel="noopener noreferrer"
+                                className="flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg transition-all hover:scale-105"
+                                style={{ background: 'rgba(0,95,255,0.1)', color: 'var(--accent)' }}>
+                                Join <ArrowRight size={11} />
+                            </a>
+                        )}
                     </div>
                 </div>
             </div>

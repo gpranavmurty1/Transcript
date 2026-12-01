@@ -16,3 +16,18 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 export const db = getFirestore(app);
+
+// Sign-in is restricted to the accounts listed in VITE_ALLOWED_EMAILS (.env.local).
+// If none are configured, nobody is allowed in.
+const allowedEmails = (import.meta.env.VITE_ALLOWED_EMAILS || '')
+  .split(',')
+  .map((e) => e.trim().toLowerCase())
+  .filter(Boolean);
+
+export const isAllowedUser = (user) =>
+  !!user?.email && user.emailVerified && allowedEmails.includes(user.email.toLowerCase());
+
+googleProvider.setCustomParameters({
+  prompt: 'select_account',
+  ...(allowedEmails.length === 1 && { login_hint: allowedEmails[0] }),
+});

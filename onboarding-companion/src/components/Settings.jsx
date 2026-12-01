@@ -33,7 +33,7 @@ const Settings = () => {
                         <div className="flex items-center gap-4">
                             <div
                                 className="w-16 h-16 rounded-full flex items-center justify-center font-bold text-xl"
-                                style={{ background: 'var(--accent)', color: '#262424' }}
+                                style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
                             >
                                 P
                             </div>
@@ -86,7 +86,7 @@ const Settings = () => {
                             onClick={() => setSlackConnected(!slackConnected)}
                             className="px-4 py-2 rounded-lg text-sm font-medium transition-all"
                             style={slackConnected
-                                ? { color: 'var(--accent)', background: 'rgba(236,165,8,0.1)', border: '1px solid var(--border-accent)' }
+                                ? { color: 'var(--accent)', background: 'rgba(0,95,255,0.1)', border: '1px solid var(--border-accent)' }
                                 : { background: 'var(--bg-sidebar)', color: 'var(--text-sidebar)' }
                             }
                         >
@@ -137,7 +137,7 @@ const Settings = () => {
                                 color: 'var(--text-primary)',
                             }}
                         >
-                            <option value="brand">🌅 Everest Brand</option>
+                            <option value="brand">Fabric Brand</option>
                             <option value="light">☀️ Light Mode</option>
                             <option value="dark">🌙 Dark Mode</option>
                         </select>
@@ -146,9 +146,9 @@ const Settings = () => {
                     {/* Live Theme Preview Chips */}
                     <div className="flex gap-2 mt-4">
                         {[
-                            { id: 'brand', label: 'Brand', bg: '#F9EFDF', dot: '#ECA508' },
-                            { id: 'light', label: 'Light', bg: '#ffffff', dot: '#ECA508' },
-                            { id: 'dark', label: 'Dark', bg: '#1c1c1c', dot: '#ECA508' },
+                            { id: 'brand', label: 'Fabric', bg: '#FFFFFF', dot: '#005FFF' },
+                            { id: 'light', label: 'Light', bg: '#F4F6F8', dot: '#005FFF' },
+                            { id: 'dark', label: 'Dark', bg: '#000911', dot: '#2E7BFF' },
                         ].map(({ id, label, bg, dot }) => (
                             <button
                                 key={id}
@@ -157,8 +157,8 @@ const Settings = () => {
                                 style={{
                                     background: bg,
                                     border: theme === id ? '2px solid var(--accent)' : '2px solid var(--border)',
-                                    color: id === 'dark' ? '#f0ece4' : '#262424',
-                                    boxShadow: theme === id ? '0 0 0 2px rgba(236,165,8,0.2)' : 'none',
+                                    color: id === 'dark' ? '#FFFFFF' : '#000911',
+                                    boxShadow: theme === id ? '0 0 0 2px rgba(0,95,255,0.2)' : 'none',
                                 }}
                             >
                                 <span className="w-2.5 h-2.5 rounded-full" style={{ background: dot }} />

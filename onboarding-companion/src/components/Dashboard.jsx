@@ -37,15 +37,15 @@ const StatChip = ({ icon: Icon, label, value, accent }) => (
     >
         <div
             className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-            style={{ background: accent ? 'rgba(38,36,36,0.12)' : 'rgba(236,165,8,0.1)' }}
+            style={{ background: accent ? 'rgba(255,255,255,0.18)' : 'rgba(0,95,255,0.1)' }}
         >
-            <Icon size={18} style={{ color: accent ? '#262424' : 'var(--accent)' }} />
+            <Icon size={18} style={{ color: accent ? 'var(--on-accent)' : 'var(--accent)' }} />
         </div>
         <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: accent ? 'rgba(38,36,36,0.6)' : 'var(--text-muted)' }}>
+            <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: accent ? 'rgba(255,255,255,0.75)' : 'var(--text-muted)' }}>
                 {label}
             </div>
-            <div className="text-sm font-semibold leading-tight mt-0.5" style={{ color: accent ? '#262424' : 'var(--text-primary)' }}>
+            <div className="text-sm font-semibold leading-tight mt-0.5" style={{ color: accent ? 'var(--on-accent)' : 'var(--text-primary)' }}>
                 {value}
             </div>
         </div>
@@ -114,7 +114,7 @@ const Dashboard = ({ user, setView, milestoneProgress, role }) => {
                                 {onboardingDayOfTotal}
                                 {dayNumber >= 14 && (
                                     <span className="ml-2 text-xs px-2 py-0.5 rounded-full font-semibold"
-                                        style={{ background: 'rgba(236,165,8,0.12)', color: 'var(--accent)' }}>
+                                        style={{ background: 'rgba(0,95,255,0.12)', color: 'var(--accent)' }}>
                                         Complete 🎉
                                     </span>
                                 )}
@@ -126,7 +126,7 @@ const Dashboard = ({ user, setView, milestoneProgress, role }) => {
                                 className="h-full rounded-full transition-all duration-700"
                                 style={{
                                     width: `${timePercent}%`,
-                                    background: 'linear-gradient(to right, var(--accent), var(--peach))',
+                                    background: 'linear-gradient(to right, var(--accent), #1BEE92)',
                                 }}
                             />
                         </div>
@@ -157,7 +157,7 @@ const Dashboard = ({ user, setView, milestoneProgress, role }) => {
                                     <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--border)' }}>
                                         <div
                                             className="h-full rounded-full transition-all duration-500"
-                                            style={{ width: `${p.percent}%`, background: p.percent === 100 ? 'var(--accent)' : 'var(--peach)' }}
+                                            style={{ width: `${p.percent}%`, background: p.percent === 100 ? 'var(--success)' : 'var(--accent)' }}
                                         />
                                     </div>
                                 </div>
@@ -216,7 +216,7 @@ const Dashboard = ({ user, setView, milestoneProgress, role }) => {
                                             <button
                                                 onClick={() => setView('journey')}
                                                 className="text-sm px-5 py-2 rounded-xl font-medium shadow-sm hover:scale-105 transition-all opacity-0 group-hover:opacity-100"
-                                                style={{ background: 'var(--accent)', color: '#262424' }}
+                                                style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}
                                             >
                                                 Start
                                             </button>

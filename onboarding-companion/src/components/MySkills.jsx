@@ -4,7 +4,7 @@ import { roleSkills, coreSkills, domainSkills, aiSkills, SCALE_LABELS } from '..
 import QuizScorecard from './QuizScorecard';
 
 const ratingColor = (r) => {
-    const c = { 1: '#F97070', 2: '#f5a04a', 3: '#ECA508', 4: '#d4920a', 5: '#262424' };
+    const c = { 1: '#9E9E9E', 2: '#7AA7FF', 3: '#3D86FF', 4: '#005FFF', 5: '#000911' };
     return c[r] || 'var(--border)';
 };
 
@@ -30,7 +30,7 @@ const SkillRow = ({ skillName, category, rating, onUpdate }) => {
                             }
                         >{v}</button>
                     ))}
-                    <button onClick={handleSave} className="ml-2 p-1.5 rounded-lg" style={{ background: 'var(--accent)', color: '#262424' }}><Check size={12} /></button>
+                    <button onClick={handleSave} className="ml-2 p-1.5 rounded-lg" style={{ background: 'var(--accent)', color: 'var(--on-accent)' }}><Check size={12} /></button>
                     <button onClick={handleCancel} className="p-1.5 rounded-lg" style={{ background: 'var(--border)', color: 'var(--text-muted)' }}><X size={12} /></button>
                 </div>
             ) : (
